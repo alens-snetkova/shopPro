@@ -12,14 +12,18 @@ class UserController {
       next(ApiError.internal(e.message));
     }
   }
-  async delete(req, res) {
-    const { id } = req.params;
-    const user = await User.findByPk(id);
-    if (!user) {
-      return res.status(404).json({ message: "User not found" });
+  async delete(req, res, next) {
+    try {
+      const { id } = req.params;
+      const user = await User.findByPk(id);
+      if (!user) {
+        return next(ApiError.badRequest("User not found"));
+      }
+      await user.destroy();
+      return res.json({ message: "User deleted" });
+    } catch (e) {
+      next(ApiError.badRequest(e.message));
     }
-    await user.destroy();
-    return res.json({ message: "User deleted" });
   }
 }
 

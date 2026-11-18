@@ -11,14 +11,18 @@ class BrandController {
     const brands = await Brand.findAll();
     return res.json(brands);
   }
-  async delete(req, res) {
-    const { id } = req.params;
-    const brand = await Brand.findByPk(id);
-    if (!brand) {
-      return res.status(404).json({ message: "Brand not found" });
+  async delete(req, res, next) {
+    try {
+      const { id } = req.params;
+      const brand = await Brand.findByPk(id);
+      if (!brand) {
+        return next(ApiError.badRequest("Brand not found"));
+      }
+      await brand.destroy();
+      return res.json({ message: "Brand deleted" });
+    } catch (e) {
+      next(ApiError.badRequest(e.message));
     }
-    await brand.destroy();
-    return res.json({ message: "Brand deleted" });
   }
 }
 
