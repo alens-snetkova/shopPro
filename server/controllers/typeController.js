@@ -14,9 +14,13 @@ class TypeController {
       next(ApiError.internal(e.message));
     }
   }
-  async getAll(req, res) {
-    const types = await Type.findAll();
-    return res.json(types);
+  async getAll(req, res, next) {
+    try {
+      const types = await Type.findAll();
+      return res.json(types);
+    } catch (e) {
+      next(ApiError.internal(e.message));
+    }
   }
   async delete(req, res, next) {
     try {

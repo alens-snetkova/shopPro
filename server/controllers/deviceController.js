@@ -36,46 +36,57 @@ class DeviceController {
     }
   }
 
-  async getAll(req, res) {
-    let { brandId, typeId, typeid, limit, page } = req.query;
-    typeId = typeId || typeid;
-    page = Number(page) || 1;
-    limit = Number(limit) || 9;
-    let offset = page * limit - limit;
-    let devices;
+  async getAll(req, res, next) {
+    try {
+      let { brandId, typeId, typeid, limit, page } = req.query;
+      typeId = typeId || typeid;
+      page = Number(page) || 1;
+      limit = Number(limit) || 9;
+      let offset = page * limit - limit;
+      let devices;
 
-    if (brandId && typeId) {
-      devices = await Device.findAndCountAll({
-        where: { brandId, typeId },
-        limit,
-        offset,
-      });
-    } else if (brandId) {
-      devices = await Device.findAndCountAll({
-        where: { brandId },
-        limit,
-        offset,
-      });
-    } else if (typeId) {
-      devices = await Device.findAndCountAll({
-        where: { typeId },
-        limit,
-        offset,
-      });
-    } else {
-      devices = await Device.findAndCountAll({ limit, offset });
+      if (brandId && typeId) {
+        devices = await Device.findAndCountAll({
+          where: { brandId, typeId },
+          limit,
+          offset,
+        });
+      } else if (brandId) {
+        devices = await Device.findAndCountAll({
+          where: { brandId },
+          limit,
+          offset,
+        });
+      } else if (typeId) {
+        devices = await Device.findAndCountAll({
+          where: { typeId },
+          limit,
+          offset,
+        });
+      } else {
+        devices = await Device.findAndCountAll({ limit, offset });
+      }
+
+      return res.json(devices);
+    } catch (e) {
+      next(ApiError.internal(e.message));
     }
-
-    return res.json(devices);
   }
 
-  async getOne(req, res) {
-    const { id } = req.params;
-    const device = await Device.findOne({
-      where: { id },
-      include: [{ model: DeviceInfo, as: "info" }],
-    });
-    return res.json(device);
+  async getOne(req, res, next) {
+    try {
+      const { id } = req.params;
+      const device = await Device.findOne({
+        where: { id },
+        include: [{ model: DeviceInfo, as: "info" }],
+      });
+      if (!device) {
+        return next(ApiError.badRequest("Device not found"));
+      }
+      return res.json(device);
+    } catch (e) {
+      next(ApiError.internal(e.message));
+    }
   }
   async delete(req, res, next) {
     try {
