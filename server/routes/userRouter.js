@@ -6,6 +6,11 @@ const authMiddleware = require("../middleware/authMiddleware");
 router.post("/registration", userController.registration);
 router.post("/login", userController.login);
 router.get("/auth", authMiddleware, userController.check);
-router.delete("/:id", authMiddleware, userController.delete);
+router.delete(
+  "/:id",
+  authMiddleware,
+  checkRoleMiddleware("ADMIN"),
+  userController.delete,
+);
 
 module.exports = router;
