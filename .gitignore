@@ -3,3 +3,7 @@ node_modules/
 dist/
 .DS_Store
 static/
+
+# client
+client/node_modules
+client/build
