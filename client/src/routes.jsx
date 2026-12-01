@@ -4,6 +4,8 @@ import {
   BASKET_ROUTE,
   REGISTRATION_ROUTE,
   SHOP_ROUTE,
+  LOGIN_ROUTE,
+  DEVICE_ROUTE,
 } from "./utilits/consts";
 import Basket from "./pages/Basket";
 import Admin from "./pages/Admin";
@@ -36,7 +38,7 @@ export const publicRoutes = [
     Component: Auth,
   },
   {
-    path: DEVICE_ROUTE + "/::id",
+    path: DEVICE_ROUTE + "/:id",
     Component: DevicePage,
   },
 ];
