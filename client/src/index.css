@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+html {
+  font-size: 62.5%; /* 1rem = 10px*/
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg-light: #fcfcfc;
+  --text-dark: #0b0b0b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-light);
+  color: var(--text-dark);
+  font-family: "Inter", sans-serif;
+  font-weight: 300;
+  font-size: 1.6rem;
+  overflow-x: hidden; /* страница никогда не прокручивается вбок */
+}
+
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-light);
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 3rem;
+}
+
+.navbar-links {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  margin-left: -1rem;
+}
+
+.navbar-link {
+  color: var(--text-dark);
+  font-size: 1.2rem;
+  letter-spacing: 0.02rem;
+  text-decoration: none;
+  opacity: 0.7;
+  transition: 0.3s ease-out;
+  padding: 1rem;
+}
+
+.navbar-link:hover {
+  opacity: 1;
+}
+
+.navbar-logo {
+  font-size: 10rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  text-decoration: none;
+  letter-spacing: 0.1rem;
+}
+
+.navbar-actions {
+  display: flex;
+  flex-direction: row;
+  padding: 1rem;
+  gap: 1rem;
+  margin-right: -2rem;
+}
+
+/*navbar-btn-basket  navbar-btn-logout*/
+
+.navbar-btn-login {
+  color: var(--text-dark);
+  font-size: 1.2rem;
+  letter-spacing: 0.02rem;
+  text-decoration: none;
+  opacity: 0.7;
+  transition: 0.3s ease-out;
+  padding: 1rem;
+}
+
+.navbar-btn-login:hover {
+  opacity: 1;
+}
+
+.navbar-btn-signin {
+  color: var(--text-dark);
+  font-size: 1.2rem;
+  letter-spacing: 0.02rem;
+  text-decoration: none;
+  opacity: 0.7;
+  transition: 0.3s ease-out;
+  padding: 1rem;
+}
+
+.navbar-btn-signin:hover {
+  opacity: 1;
+}
