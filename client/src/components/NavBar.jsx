@@ -1,16 +1,18 @@
 import React, { useContext } from "react";
 import { Link } from "react-router-dom";
+import { observer } from "mobx-react-lite";
 import { Context } from "../main.jsx";
 import "../index.css";
+import { SHOP_ROUTE } from "../utilits/consts.js";
 
-const NavBar = () => {
+const NavBar = observer(() => {
   const { user } = useContext(Context);
 
   return (
     <header className="navbar">
       <div className="navbar-container">
         <nav className="navbar-links">
-          <Link to="/" className="navbar-link">
+          <Link to={SHOP_ROUTE} className="navbar-link">
             Главная
           </Link>
           <Link to="/catalog" className="navbar-link">
@@ -18,7 +20,7 @@ const NavBar = () => {
           </Link>
         </nav>
 
-        <Link to="/" className="navbar-logo">
+        <Link to={SHOP_ROUTE} className="navbar-logo">
           GearLab
         </Link>
 
@@ -30,25 +32,26 @@ const NavBar = () => {
               </Link>
               <button
                 className="navbar-btn-logout"
-                onClick={() => console.log("logout")}
+                onClick={() => user.setIsAuth(false)}
               >
                 Выйти
               </button>
             </>
           ) : (
             <>
-              <Link to="/registration" className="navbar-btn-signin">
-                Зарегистрироваться
-              </Link>
-              <Link to="/login" className="navbar-btn-login">
+              <button className="navbar-btn-signin">Регистрация</button>
+              <button
+                className="navbar-btn-login"
+                onClick={() => user.setIsAuth(true)}
+              >
                 Войти
-              </Link>
+              </button>
             </>
           )}
         </div>
       </div>
     </header>
   );
-};
+});
 
 export default NavBar;

@@ -7,7 +7,9 @@ html {
 
 :root {
   --bg-light: #fcfcfc;
+  --bg-test: #939393;
   --text-dark: #0b0b0b;
+  --text-red: #800000;
 }
 
 * {
@@ -25,6 +27,15 @@ body {
   overflow-x: hidden; /* страница никогда не прокручивается вбок */
 }
 
+button {
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+
 .container {
   width: 100%;
   margin: 0 auto;
@@ -35,31 +46,34 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--bg-light);
+  background: var(--bg-test);
+}
+
+.navbar a {
+  text-decoration: none;
 }
 
 .navbar-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 3rem;
+  padding: 0.5rem 3rem;
 }
 
 .navbar-links {
   display: flex;
   flex-direction: row;
   gap: 1rem;
-  margin-left: -1rem;
 }
 
 .navbar-link {
   color: var(--text-dark);
   font-size: 1.2rem;
   letter-spacing: 0.02rem;
-  text-decoration: none;
+
   opacity: 0.7;
   transition: 0.3s ease-out;
-  padding: 1rem;
+  padding: 1rem 1rem 1rem 0;
 }
 
 .navbar-link:hover {
@@ -70,44 +84,34 @@ body {
   font-size: 10rem;
   font-weight: 600;
   color: var(--text-dark);
-  text-decoration: none;
   letter-spacing: 0.1rem;
 }
 
 .navbar-actions {
   display: flex;
   flex-direction: row;
-  padding: 1rem;
   gap: 1rem;
-  margin-right: -2rem;
 }
 
-/*navbar-btn-basket  navbar-btn-logout*/
-
-.navbar-btn-login {
-  color: var(--text-dark);
-  font-size: 1.2rem;
-  letter-spacing: 0.02rem;
-  text-decoration: none;
-  opacity: 0.7;
-  transition: 0.3s ease-out;
-  padding: 1rem;
-}
-
-.navbar-btn-login:hover {
-  opacity: 1;
-}
-
+.navbar-btn-logout,
+.navbar-btn-basket,
+.navbar-btn-login,
 .navbar-btn-signin {
   color: var(--text-dark);
   font-size: 1.2rem;
   letter-spacing: 0.02rem;
-  text-decoration: none;
   opacity: 0.7;
   transition: 0.3s ease-out;
-  padding: 1rem;
+  padding: 1rem 0 1rem 1rem;
 }
 
+.navbar-btn-logout:hover,
+.navbar-btn-basket:hover,
+.navbar-btn-login:hover,
 .navbar-btn-signin:hover {
   opacity: 1;
+}
+
+.navbar-btn-logout {
+  color: var(--text-red);
 }
