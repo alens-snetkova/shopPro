@@ -184,13 +184,12 @@ a {
 }
 
 .auth-form-signin a {
-  color: inherit;
-  text-decoration: none;
+  color: rgba(15, 95, 206, 0.7);
   transition: color 0.3s ease-out;
 }
 
 .auth-form-signin a:hover {
-  color: var(--text-dark);
+  color: rgba(15, 95, 206, 1);
 }
 
 .auth-form-login {

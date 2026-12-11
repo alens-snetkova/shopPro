@@ -3,7 +3,11 @@ import { Link } from "react-router-dom";
 import { observer } from "mobx-react-lite";
 import { Context } from "../main.jsx";
 import "../index.css";
-import { LOGIN_ROUTE, SHOP_ROUTE } from "../utilits/consts.js";
+import {
+  LOGIN_ROUTE,
+  SHOP_ROUTE,
+  REGISTRATION_ROUTE,
+} from "../utilits/consts.js";
 
 const NavBar = observer(() => {
   const { user } = useContext(Context);
@@ -39,15 +43,12 @@ const NavBar = observer(() => {
             </>
           ) : (
             <>
-              <Link to={LOGIN_ROUTE} className="navbar-btn-signin">
+              <Link to={REGISTRATION_ROUTE} className="navbar-btn-signin">
                 Регистрация
               </Link>
-              <button
-                className="navbar-btn-login"
-                onClick={() => user.setIsAuth(true)}
-              >
+              <Link to={LOGIN_ROUTE} className="navbar-btn-login">
                 Войти
-              </button>
+              </Link>
             </>
           )}
         </div>
