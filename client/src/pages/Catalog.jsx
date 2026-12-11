@@ -1,5 +1,6 @@
 import React from "react";
 import TypeBar from "../components/TypeBar";
+import BrandBar from "../components/BrandBar";
 
 const Catalog = () => {
   return (
@@ -7,9 +8,26 @@ const Catalog = () => {
       <div className="typebar-container">
         <TypeBar />
       </div>
-      <div className="catalog-devices-container">
-        {/* здесь будет список товаров */}
-        Основной контент
+      <div className="rightside-container">
+        <div className="brandbar-container">
+          <BrandBar />
+        </div>
+        <div className="devices-container">
+          <div className="devices-card"> телефон</div>
+          <div className="devices-card"> телефон</div>
+          <div className="devices-card"> телефон</div>
+          <div className="devices-card"> телефон</div>
+
+          <div className="devices-card"> телефон</div>
+          <div className="devices-card"> телефон</div>
+          <div className="devices-card"> телефон</div>
+          <div className="devices-card"> телефон</div>
+
+          <div className="devices-card"> телефон</div>
+          <div className="devices-card"> телефон</div>
+          <div className="devices-card"> телефон</div>
+          <div className="devices-card"> телефон</div>
+        </div>
       </div>
     </div>
   );

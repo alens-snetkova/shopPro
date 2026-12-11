@@ -7,6 +7,12 @@ const TypeBar = observer(() => {
 
   return (
     <ul className="typebar">
+      <li
+        className={`typebar-item ${!device.selectedType ? "active" : ""}`}
+        onClick={() => device.setSelectedType(null)}
+      >
+        Смотреть всё
+      </li>
       {device.types.map((type) => (
         <li
           className={`typebar-item ${
