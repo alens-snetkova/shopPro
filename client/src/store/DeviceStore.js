@@ -5,6 +5,10 @@ export default class DeviceStore {
     this._types = [
       { id: 1, name: "Холодильники" },
       { id: 2, name: "Смартфоны" },
+      { id: 3, name: "Ноутбуки" },
+      { id: 4, name: "Телевизоры" },
+      { id: 5, name: "Сушильные машины" },
+      { id: 6, name: "Стиральные машины" },
     ];
     this._brands = [
       { id: 1, name: "Samsung" },
@@ -18,6 +22,7 @@ export default class DeviceStore {
       { id: 4, name: "Iphone 15 pro", price: 200000, rating: 5 },
       { id: 5, name: "Iphone 16 pro", price: 200000, rating: 5 },
     ];
+    this._selectedType = {};
     makeAutoObservable(this);
   }
 
@@ -31,6 +36,10 @@ export default class DeviceStore {
     this._devices = devices;
   }
 
+  setSelectedType(type) {
+    this._selectedType = type;
+  }
+
   get types() {
     return this._types;
   }
@@ -41,5 +50,9 @@ export default class DeviceStore {
 
   get devices() {
     return this._devices;
+  }
+
+  get selectedType() {
+    return this._selectedType;
   }
 }

@@ -7,6 +7,7 @@ import {
   LOGIN_ROUTE,
   SHOP_ROUTE,
   REGISTRATION_ROUTE,
+  CATALOG_ROUTE,
 } from "../utilits/consts.js";
 
 const NavBar = observer(() => {
@@ -19,7 +20,7 @@ const NavBar = observer(() => {
           <Link to={SHOP_ROUTE} className="navbar-link">
             Главная
           </Link>
-          <Link to="/catalog" className="navbar-link">
+          <Link to={CATALOG_ROUTE} className="navbar-link">
             Каталог
           </Link>
         </nav>

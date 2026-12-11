@@ -6,12 +6,14 @@ import {
   SHOP_ROUTE,
   LOGIN_ROUTE,
   DEVICE_ROUTE,
+  CATALOG_ROUTE,
 } from "./utilits/consts";
 import Basket from "./pages/Basket";
 import Admin from "./pages/Admin";
 import Shop from "./pages/Shop";
 import Auth from "./pages/Auth";
 import DevicePage from "./pages/DevicePage";
+import Catalog from "./pages/Catalog";
 
 export const authRoutes = [
   {
@@ -40,5 +42,9 @@ export const publicRoutes = [
   {
     path: DEVICE_ROUTE + "/:id",
     Component: DevicePage,
+  },
+  {
+    path: CATALOG_ROUTE,
+    Component: Catalog,
   },
 ];
