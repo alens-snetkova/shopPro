@@ -63,7 +63,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 100;
-  /*background: var(--bg-test);*/
+  background: var(--bg-light);
 }
 
 .navbar a {
@@ -259,6 +259,7 @@ a {
   flex: 1;
   flex-direction: column;
   gap: 2rem;
+  width: 100%;
 }
 
 .brandbar-container {
@@ -296,13 +297,168 @@ a {
   color: var(--text-light);
 }
 
-.devices-container {
+.device-list-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(25rem, 1fr));
   gap: 2rem;
-  padding: 1rem;
+  width: 100%;
+  align-items: stretch;
 }
 
-.devices-card {
-  /* пока пусто, потом добавишь стили карточки товара */
+.device-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--bg-dark);
+  border-radius: var(--borders);
+  padding: 1.6rem;
+  gap: 2rem;
+}
+
+.device-card img {
+  align-self: center;
+  width: 20rem;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--borders);
+}
+
+.device-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.device-name {
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.03rem;
+}
+
+.device-rating {
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 0.02rem;
+}
+
+.device-price {
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.02rem;
+}
+
+.btn-add-to-cart {
+  display: inline-block;
+  padding: 1rem 1.6rem;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  border: 1px solid var(--bg-dark);
+  border-radius: var(--borders);
+  font-size: 1.4rem;
+  letter-spacing: 0.02rem;
+  cursor: pointer;
+  transition: 0.3s ease-out;
+}
+
+.btn-add-to-cart:hover {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+}
+
+.device-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 3rem 0;
+}
+
+.device-page-container {
+  display: flex;
+  flex-direction: row;
+  gap: 3rem;
+  flex: 1;
+}
+
+.device-page-image {
+  width: 50rem;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--borders);
+  border: 1px solid var(--bg-dark);
+}
+
+.device-page-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  flex: 1;
+  max-width: 60rem;
+}
+
+.device-page-title {
+  font-size: 2.4rem;
+  font-weight: 500;
+  letter-spacing: 0.02rem;
+}
+
+.device-page-price {
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.device-page-rating {
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+.device-page-btn-container {
+  display: flex;
+  gap: 2rem;
+}
+
+.device-page-btn-add-to-cart {
+  flex: 1;
+  padding: 1rem 1.6rem;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  border: 1px solid var(--bg-dark);
+  border-radius: var(--borders);
+  font-size: 1.4rem;
+  letter-spacing: 0.02rem;
+  cursor: pointer;
+  transition: 0.3s ease-out;
+}
+
+.device-page-btn-add-to-cart:hover {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+}
+.device-page-btn-secondary {
+  flex: 1;
+  padding: 1rem 1.6rem;
+  color: var(--text-dark);
+  border: 1px solid var(--bg-dark);
+  border-radius: var(--borders);
+  font-size: 1.4rem;
+  letter-spacing: 0.02rem;
+  cursor: pointer;
+  transition: 0.3s ease-out;
+}
+
+.device-page-description {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.device-page-description-title {
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 0.02rem;
+}
+
+.device-page-description-text {
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.02rem;
 }

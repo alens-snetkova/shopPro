@@ -1,9 +1,28 @@
+# Зависимости
 node_modules/
-.env
-dist/
-.DS_Store
-static/
 
-# client
-client/node_modules
-client/build
+# Сборки
+dist/
+build/
+
+# Переменные окружения
+.env
+.env.local
+.env.*.local
+
+# Логи
+logs/
+*.log
+npm-debug.log*
+
+# ОС
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Шаблон переменных — НЕ игнорировать
+!.env.example

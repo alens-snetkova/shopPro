@@ -13,14 +13,47 @@ export default class DeviceStore {
     this._brands = [
       { id: 1, name: "Samsung" },
       { id: 2, name: "Apple" },
+      { id: 3, name: "Xiaomi" },
+      { id: 4, name: "Huawei" },
+      { id: 5, name: "Sony" },
     ];
 
     this._devices = [
-      { id: 1, name: "Iphone 12 pro", price: 200000, rating: 5 },
-      { id: 2, name: "Iphone 13 pro", price: 200000, rating: 5 },
-      { id: 3, name: "Iphone 14 pro", price: 200000, rating: 5 },
-      { id: 4, name: "Iphone 15 pro", price: 200000, rating: 5 },
-      { id: 5, name: "Iphone 16 pro", price: 200000, rating: 5 },
+      {
+        id: 1,
+        name: "Iphone 12 pro",
+        price: 200000,
+        rating: 5.0,
+        image: "iphone12pro.jpg",
+      },
+      {
+        id: 2,
+        name: "Iphone 13 pro",
+        price: 200000,
+        rating: 5.0,
+        //image: ,
+      },
+      {
+        id: 3,
+        name: "Iphone 14 pro",
+        price: 200000,
+        rating: 5.0,
+        //image: `${import.meta.env.VITE_API_URL}/static/iphone14pro.jpg`,
+      },
+      {
+        id: 4,
+        name: "Iphone 15 pro",
+        price: 200000,
+        rating: 5.0,
+        //image: `${import.meta.env.VITE_API_URL}/static/iphone15pro.jpg`,
+      },
+      {
+        id: 5,
+        name: "Iphone 16 pro",
+        price: 200000,
+        rating: 5.0,
+        //image: `${import.meta.env.VITE_API_URL}/static/iphone16pro.jpg`,
+      },
     ];
     this._selectedType = {};
     this._selectedBrand = {};

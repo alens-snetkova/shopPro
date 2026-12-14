@@ -1,6 +1,7 @@
 import React from "react";
 import TypeBar from "../components/TypeBar";
 import BrandBar from "../components/BrandBar";
+import DeviceList from "../components/DeviceList";
 
 const Catalog = () => {
   return (
@@ -12,22 +13,8 @@ const Catalog = () => {
         <div className="brandbar-container">
           <BrandBar />
         </div>
-        <div className="devices-container">
-          <div className="devices-card"> телефон</div>
-          <div className="devices-card"> телефон</div>
-          <div className="devices-card"> телефон</div>
-          <div className="devices-card"> телефон</div>
 
-          <div className="devices-card"> телефон</div>
-          <div className="devices-card"> телефон</div>
-          <div className="devices-card"> телефон</div>
-          <div className="devices-card"> телефон</div>
-
-          <div className="devices-card"> телефон</div>
-          <div className="devices-card"> телефон</div>
-          <div className="devices-card"> телефон</div>
-          <div className="devices-card"> телефон</div>
-        </div>
+        <DeviceList />
       </div>
     </div>
   );
