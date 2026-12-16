@@ -1,17 +1,18 @@
 import React, { useContext } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { observer } from "mobx-react-lite";
 import { Context } from "../main.jsx";
 import "../index.css";
 import {
   LOGIN_ROUTE,
   SHOP_ROUTE,
-  REGISTRATION_ROUTE,
   CATALOG_ROUTE,
+  ADMIN_ROUTE,
 } from "../utilits/consts.js";
 
 const NavBar = observer(() => {
   const { user } = useContext(Context);
+  const navigate = useNavigate();
 
   return (
     <header className="navbar">
@@ -35,22 +36,24 @@ const NavBar = observer(() => {
               <Link to="/basket" className="navbar-btn-basket">
                 Корзина
               </Link>
+              <Link to={ADMIN_ROUTE} className="navbar-btn-admin">
+                Админ.панель
+              </Link>
               <button
-                className="navbar-btn-logout"
-                onClick={() => user.setIsAuth(false)}
+                className="navbar-btn-login"
+                onClick={() => {
+                  user.setUser({});
+                  user.setIsAuth(false);
+                  navigate(LOGIN_ROUTE);
+                }}
               >
                 Выйти
               </button>
             </>
           ) : (
-            <>
-              <Link to={REGISTRATION_ROUTE} className="navbar-btn-signin">
-                Регистрация
-              </Link>
-              <Link to={LOGIN_ROUTE} className="navbar-btn-login">
-                Войти
-              </Link>
-            </>
+            <Link to={LOGIN_ROUTE} className="navbar-btn-login">
+              Войти
+            </Link>
           )}
         </div>
       </div>

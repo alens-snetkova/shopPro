@@ -19,6 +19,7 @@ const DevicePage = () => {
       Батарея: "2815 мАч",
       ОС: "iOS 14",
     },
+    desc: "Iphone 12 pro — это смартфон с передовыми технологиями, обеспечивающий высокую производительность и отличное качество фотографий.",
   };
 
   const imageUrl = `${import.meta.env.VITE_API_URL}/static/${device.image}`;
@@ -97,9 +98,7 @@ const DevicePage = () => {
       {/* Описание */}
       <section className="device-page-block device-page-block-description">
         <h2 className="device-page-block-title">Описание</h2>
-        <p className="device-page-description-text">
-          Это описание устройства {device.name}.
-        </p>
+        <p className="device-page-description-text">{device.desc}</p>
       </section>
     </div>
   );

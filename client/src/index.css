@@ -112,7 +112,7 @@ a {
 .navbar-btn-logout,
 .navbar-btn-basket,
 .navbar-btn-login,
-.navbar-btn-signin {
+.navbar-btn-admin {
   color: var(--text-dark);
   font-size: 1.2rem;
   letter-spacing: 0.02rem;
@@ -124,7 +124,7 @@ a {
 .navbar-btn-logout:hover,
 .navbar-btn-basket:hover,
 .navbar-btn-login:hover,
-.navbar-btn-signin:hover {
+.navbar-btn-admin:hover {
   opacity: 1;
 }
 
