@@ -8,7 +8,7 @@ const DeviceList = observer(() => {
   const { device } = useContext(Context);
   return (
     <div className="device-list-container">
-      {device.devices.map((dev) => (
+      {device.filteredDevices.map((dev) => (
         <DeviceItem key={dev.id} device={dev} />
       ))}
     </div>
